@@ -1,0 +1,77 @@
+dev:
+  email_template: "aws+{account_name}@example.com"
+  sso_enabled: false
+  workflow_steps:
+    - name: create_account
+      handler: create_account
+      required: true
+    - name: apply_scps
+      handler: apply_scps
+      required: true
+    - name: enable_cloudtrail
+      handler: enable_cloudtrail
+      required: true
+    - name: enable_config
+      handler: enable_config
+      required: false
+    - name: create_budget
+      handler: create_budget
+      required: false
+    - name: apply_tags
+      handler: apply_tags
+      required: true
+    - name: configure_iam
+      handler: configure_iam
+      required: true
+
+hml:
+  email_template: "aws+{account_name}@example.com"
+  sso_enabled: false
+  workflow_steps:
+    - name: create_account
+      handler: create_account
+      required: true
+    - name: apply_scps
+      handler: apply_scps
+      required: true
+    - name: enable_cloudtrail
+      handler: enable_cloudtrail
+      required: true
+    - name: enable_config
+      handler: enable_config
+      required: true
+    - name: create_budget
+      handler: create_budget
+      required: true
+    - name: apply_tags
+      handler: apply_tags
+      required: true
+    - name: configure_iam
+      handler: configure_iam
+      required: true
+
+prod:
+  email_template: "aws+{account_name}@example.com"
+  sso_enabled: true
+  workflow_steps:
+    - name: create_account
+      handler: create_account
+      required: true
+    - name: apply_scps
+      handler: apply_scps
+      required: true
+    - name: enable_cloudtrail
+      handler: enable_cloudtrail
+      required: true
+    - name: enable_config
+      handler: enable_config
+      required: true
+    - name: create_budget
+      handler: create_budget
+      required: true
+    - name: apply_tags
+      handler: apply_tags
+      required: true
+    - name: configure_iam
+      handler: configure_iam
+      required: true

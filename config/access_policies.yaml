@@ -1,0 +1,92 @@
+dev:
+  roles:
+    - role_name: "AdminRole"
+      trust_policy:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: "arn:aws:iam::MANAGEMENT_ACCOUNT_ID:root"
+            Action: "sts:AssumeRole"
+      managed_policy_arns:
+        - "arn:aws:iam::aws:policy/AdministratorAccess"
+      sso_enabled: false
+    - role_name: "ReadOnlyRole"
+      trust_policy:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: "arn:aws:iam::MANAGEMENT_ACCOUNT_ID:root"
+            Action: "sts:AssumeRole"
+      managed_policy_arns:
+        - "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      sso_enabled: false
+  groups:
+    - group_name: "dev-admins"
+      roles: ["AdminRole"]
+    - group_name: "dev-readonly"
+      roles: ["ReadOnlyRole"]
+
+hml:
+  roles:
+    - role_name: "AdminRole"
+      trust_policy:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: "arn:aws:iam::MANAGEMENT_ACCOUNT_ID:root"
+            Action: "sts:AssumeRole"
+      managed_policy_arns:
+        - "arn:aws:iam::aws:policy/AdministratorAccess"
+      sso_enabled: false
+    - role_name: "ReadOnlyRole"
+      trust_policy:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: "arn:aws:iam::MANAGEMENT_ACCOUNT_ID:root"
+            Action: "sts:AssumeRole"
+      managed_policy_arns:
+        - "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      sso_enabled: false
+  groups:
+    - group_name: "hml-admins"
+      roles: ["AdminRole"]
+    - group_name: "hml-readonly"
+      roles: ["ReadOnlyRole"]
+
+prod:
+  roles:
+    - role_name: "AdminRole"
+      trust_policy:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: "arn:aws:iam::MANAGEMENT_ACCOUNT_ID:root"
+            Action: "sts:AssumeRole"
+            Condition:
+              Bool:
+                "aws:MultiFactorAuthPresent": "true"
+      managed_policy_arns:
+        - "arn:aws:iam::aws:policy/AdministratorAccess"
+      sso_enabled: true
+    - role_name: "ReadOnlyRole"
+      trust_policy:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: "arn:aws:iam::MANAGEMENT_ACCOUNT_ID:root"
+            Action: "sts:AssumeRole"
+      managed_policy_arns:
+        - "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      sso_enabled: true
+  groups:
+    - group_name: "prod-admins"
+      roles: ["AdminRole"]
+    - group_name: "prod-readonly"
+      roles: ["ReadOnlyRole"]

@@ -1,0 +1,69 @@
+dev:
+  scps:
+    - policy_id: "p-xxxxxxxx"
+      description: "Deny root account usage"
+  cloudtrail:
+    trail_name: "org-trail"
+    s3_bucket: "org-cloudtrail-logs-dev"
+    enable_log_validation: true
+  aws_config:
+    recorder_name: "default"
+    delivery_channel_s3_bucket: "org-config-logs-dev"
+  budget:
+    budget_name: "monthly-budget"
+    limit_amount: 500.0
+    limit_unit: "USD"
+    notification_emails:
+      - "platform@example.com"
+    threshold_percent: 80.0
+  mandatory_tags:
+    Environment: "dev"
+    ManagedBy: "provisioner"
+
+hml:
+  scps:
+    - policy_id: "p-yyyyyyyy"
+      description: "Deny root account usage"
+  cloudtrail:
+    trail_name: "org-trail"
+    s3_bucket: "org-cloudtrail-logs-hml"
+    enable_log_validation: true
+  aws_config:
+    recorder_name: "default"
+    delivery_channel_s3_bucket: "org-config-logs-hml"
+  budget:
+    budget_name: "monthly-budget"
+    limit_amount: 2000.0
+    limit_unit: "USD"
+    notification_emails:
+      - "platform@example.com"
+    threshold_percent: 80.0
+  mandatory_tags:
+    Environment: "hml"
+    ManagedBy: "provisioner"
+
+prod:
+  scps:
+    - policy_id: "p-zzzzzzzz"
+      description: "Deny root account usage"
+    - policy_id: "p-wwwwwwww"
+      description: "Restrict to approved regions"
+  cloudtrail:
+    trail_name: "org-trail"
+    s3_bucket: "org-cloudtrail-logs-prod"
+    enable_log_validation: true
+  aws_config:
+    recorder_name: "default"
+    delivery_channel_s3_bucket: "org-config-logs-prod"
+  budget:
+    budget_name: "monthly-budget"
+    limit_amount: 10000.0
+    limit_unit: "USD"
+    notification_emails:
+      - "platform@example.com"
+      - "finance@example.com"
+    threshold_percent: 75.0
+  mandatory_tags:
+    Environment: "prod"
+    ManagedBy: "provisioner"
+    CostCenter: "engineering"
